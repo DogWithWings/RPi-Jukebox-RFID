@@ -32,8 +32,7 @@ class ReaderClass(ReaderBaseClass):
 
         self.log_all_cards = cfg.setndefault('rfid', 'readers', reader_cfg_key, 'config', 'log_all_cards', value=False)
 
-
-       # SPI Setup
+        # SPI Setup
         self.spi = busio.SPI(board.SCK, board.MOSI, board.MISO)
         self.cs_pin = DigitalInOut(board.D5)
         self.pn532 = PN532_SPI(self.spi, self.cs_pin, debug=False)
@@ -45,9 +44,8 @@ class ReaderClass(ReaderBaseClass):
 
         # TODO - Maybe need max retries?
 
-
         # Old code
-        #self.device = Mifare()
+        # self.device = Mifare()
         # self.device.SAMconfigure()
         # This would block scan_field() indefinitely
         # self.device.set_max_retries(MIFARE_WAIT_FOR_ENTRY)
@@ -61,8 +59,8 @@ class ReaderClass(ReaderBaseClass):
     def cleanup(self):
         # TODO - cleanup.
         pass
-        #self.device.PN532.close()
-        #del self.device
+        # self.device.PN532.close()
+        # del self.device
 
     def stop(self):
         self._keep_running = False
@@ -71,7 +69,7 @@ class ReaderClass(ReaderBaseClass):
         # scan_field returns a byte array -> convert to true integer
         # if no card is present comes back with False
         byte_uid = self.pn532.read_passive_target(timeout=0.5)
-#byte_uid = self.device.scan_field()
+        # byte_uid = self.device.scan_field()
         # TODO - check logic
         if byte_uid is None:
             return ''
